@@ -1,8 +1,8 @@
 import json,os,random,sys,urllib.request as W
 U=os.environ.get("MAKEFUN_ENV_URL") or sys.exit()
-M=100000;B=14000;V=130
-S=[[-1]*4 for _ in range(32)];J=[[-1]*4 for _ in range(32)]
-for q in range(32):
+M=10**5;B=14000;V=130;H=range(32)
+S=[[-1]*4 for _ in H];J=[[-1]*4 for _ in H]
+for q in H:
  r,f=q>>2,(q&3)*2+(q>>2&1)
  for d,(a,b) in enumerate(((1,-1),(1,1),(-1,-1),(-1,1))):
   x,y=r+a,f+b
@@ -11,7 +11,7 @@ for q in range(32):
   if 0<=x<8 and 0<=y<8:J[q][d]=x*4+(y>>1)
 P=[-1,8,4,8,0,0,0,-1,1,5,5,2,4,7,7,3,6,10,10,7,11,14,14,10,15,16,16,16,0,0,0,-1]
 Q=[-6,0,3,-3,0,6,3,-3,0,6,9,3,6,12,9,3,3,9,12,6,3,9,6,0,-3,3,6,0,-3,3,0,-6]
-R=random.Random(20261201);Z=[[R.getrandbits(64) for _ in range(32)] for _ in range(4)]
+R=random.Random(20261201);Z=[[R.getrandbits(64) for _ in H] for _ in range(4)]
 def C(p):return(p<0)*2+(abs(p)>1)
 def K(p,l):return abs(p)<2 and(l>27 if p>0 else l<4)
 def D(p,s):return range(4)if abs(p)==2 else(2*(s<0),2*(s<0)+1)
@@ -29,7 +29,7 @@ def j(b,q,p,t,c,d,o):
  if not a and c:o.append((t,c))
 def g(b,s):
  o=[];u=[]
- for q in range(32):
+ for q in H:
   p=b[q]
   if p*s>0:
    d=D(p,s);j(b,q,p,(q,),0,d,o)
@@ -40,7 +40,7 @@ def g(b,s):
  return u,0
 def E(b,w):
  m=p=n=0
- for q in range(32):
+ for q in H:
   v=b[q]
   if v:
    n+=1;u=v//abs(v);h=q if v>0 else 31-q;k=abs(v)==2;m+=u*(V if k else 100);p+=u*(Q[h]if k else P[h])
@@ -103,14 +103,14 @@ def r(b,w,q,z):
  for h,p in enumerate(b):
   if p:G^=Z[C(p)][h]
  v,c=g(b,w)
- if not v:return ((),0),0
+ if not v:return((),0),0
  if len(v)==1:return v[0],0
  B_=v[0];S_=0
  try:
-  for d in range(1,40):
+  for d in range(39):
    a=-M-1
    for m in v:
-    U_=k(b,m);Q_=0 if m[1] else q+1;f=-s(b,-w,d-1,-M-1,-a,1,Q_,z+1);u(b,m,U_)
+    U_=k(b,m);Q_=0 if m[1] else q+1;f=-s(b,-w,d,-M-1,-a,1,Q_,z+1);u(b,m,U_)
     if f>a:a=f;B_=m;S_=f
    v.remove(B_);v.insert(0,B_)
    if abs(S_)>M-1000:break
@@ -118,7 +118,7 @@ def r(b,w,q,z):
  return B_,S_
 def p(a,o):
  try:return json.load(W.urlopen(W.Request(U+a,json.dumps(o).encode())))
- except Exception as x:sys.exit(f"{a}: {x}")
+ except Exception as x:sys.exit(f"{a}:{x}")
 def v(t):
  f=t.split();d={"b":1,"B":2,"w":-1,"W":-2};b=[d.get(c,0)for c in f[0]]
  return b,2*(f[1]=="b")-1,int(f[2])
