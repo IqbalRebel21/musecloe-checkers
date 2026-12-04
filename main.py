@@ -103,6 +103,7 @@ def r(b,w,q,z):
  for h,p in enumerate(b):
   if p:G^=Z[C(p)][h]
  v,c=g(b,w)
+ if not v:return ((),0),0
  if len(v)==1:return v[0],0
  B_=v[0];S_=0
  try:
@@ -134,5 +135,7 @@ while True:
  h=p("/game",{})
  if h["status"]=="done":break
  while h["status"]=="your_move":
-  b,y,q=v(h["position"]);m,S_=r(b,y,q,h["plies"]);s_=e(h["legal_moves"]).get((m[0][0],m[0][-1],m[1]))or h["legal_moves"][0]
+  b,y,q=v(h["position"]);m,S_=r(b,y,q,h["plies"])
+  if not m[0]:break
+  s_=e(h["legal_moves"]).get((m[0][0],m[0][-1],m[1]))or h["legal_moves"][0]
   h=p("/move",{"game":h["game"],"move":s_})
